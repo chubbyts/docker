@@ -58,8 +58,9 @@ services:
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
       MONGO_INITDB_ROOT_PASSWORD: GEUvJ0egRX479axgMUcU
+    # on the loopback interface only (every port): for development only, not reachable from the network
     ports:
-      - '27017:27017'
+      - '127.0.0.1:27017:27017'
     volumes:
       - mongo:/data/db
   postgres:
@@ -71,7 +72,7 @@ services:
       POSTGRES_USER: root
       POSTGRES_PASSWORD: NeOnLM8W7ZC58XQe01Hc
     ports:
-      - '5432:5432'
+      - '127.0.0.1:5432:5432'
     volumes:
       - postgres:/var/lib/postgresql
   nginx:
@@ -82,7 +83,7 @@ services:
       # the resolver of the container network into NGINX_LOCAL_RESOLVERS (see docker/nginx/nginx.conf.template)
       NGINX_ENTRYPOINT_LOCAL_RESOLVERS: '1'
     ports:
-      - '443:443'
+      - '127.0.0.1:443:443'
     volumes:
       - ${PWD}/..:/app:ro
       - ./docker/nginx:/etc/nginx/templates
