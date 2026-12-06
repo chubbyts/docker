@@ -78,6 +78,9 @@ services:
     container_name: chubbyts-nginx
     hostname: chubbyts-nginx
     image: nginx
+    environment:
+      # the resolver of the container network into NGINX_LOCAL_RESOLVERS (see docker/nginx/nginx.conf.template)
+      NGINX_ENTRYPOINT_LOCAL_RESOLVERS: '1'
     ports:
       - '443:443'
     volumes:
