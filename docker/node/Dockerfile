@@ -1,4 +1,4 @@
-FROM rockylinux/rockylinux:10.0
+FROM rockylinux/rockylinux:10
 
 SHELL ["/bin/bash", "-c"]
 
