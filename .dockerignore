@@ -1,0 +1,5 @@
+# The build only uses docker/node/Dockerfile and docker/node/files,
+# so exclude everything else (notably .git and .home with agent sessions/history)
+# to keep the build context small.
+*
+!docker
